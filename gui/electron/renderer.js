@@ -31,7 +31,7 @@ document.getElementById('stopMine').addEventListener('click', async () => {
 // Simple wallet balance query via wallet-rpc
 document.getElementById('getBalance').addEventListener('click', async () => {
   const host = document.getElementById('walletHost').value || 'localhost';
-  const port = document.getElementById('walletPort').value || '48081';
+  const port = document.getElementById('walletPort').value || '48082';
   document.getElementById('walletStatus').innerText = 'Querying balance...';
   try {
     const res = await window.duckApi.walletRpc(host, port, 'get_balance', {});
