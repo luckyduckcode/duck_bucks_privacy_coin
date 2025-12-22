@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  duckbucks-node:
+    build: .
+    ports:
+      - "48080:48080"  # P2P port
+      - "48081:48081"  # RPC port
+    volumes:
+      - duckbucks-data:/home/duckbucks/.duckbucks
+      - duckbucks-wallet:/wallet
+    restart: unless-stopped
+    command: ["--p2p-bind-ip=0.0.0.0", "--p2p-bind-port=48080", "--rpc-bind-ip=0.0.0.0", "--rpc-bind-port=48081", "--non-interactive", "--confirm-external-bind"]
+
+volumes:
+  duckbucks-data:
+  duckbucks-wallet:

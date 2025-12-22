@@ -459,7 +459,8 @@ void BlockchainDB::fixup()
   set_batch_transactions(true);
   batch_start();
 
-  if (get_block_hash_from_height(0) == mainnet_genesis_hash)
+  // if (get_block_hash_from_height(0) == mainnet_genesis_hash)
+  // {
   {
     // block 202612 (511 key images in 511 transactions)
     static const char * const key_images_202612[] =

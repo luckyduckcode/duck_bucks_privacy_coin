@@ -123,3 +123,6 @@ endif()
 
 add_subdirectory(device)
 add_subdirectory(device_trezor)
+
+add_executable(generate_genesis generate_genesis.cpp)
+target_link_libraries(generate_genesis cryptonote_core common crypto)

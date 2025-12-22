@@ -40,27 +40,28 @@ RUN set -ex && \
     apt-get clean && \
     rm -rf /var/lib/apt
 COPY --from=builder /src/build/x86_64-linux-gnu/release/bin /usr/local/bin/
+RUN mv /usr/local/bin/monerod /usr/local/bin/duckbucksd && \
+    mv /usr/local/bin/monero-wallet-cli /usr/local/bin/duckbucks-wallet-cli
 
-# Create monero user
-RUN adduser --system --group --disabled-password monero && \
-	mkdir -p /wallet /home/monero/.bitmonero && \
-	chown -R monero:monero /home/monero/.bitmonero && \
-	chown -R monero:monero /wallet
+# Create duckbucks user
+RUN adduser --system --group --disabled-password duckbucks && \
+    mkdir -p /wallet /home/duckbucks/.duckbucks && \
+    chown -R duckbucks:duckbucks /home/duckbucks/.duckbucks && \
+    chown -R duckbucks:duckbucks /wallet
 
 # Contains the blockchain
-VOLUME /home/monero/.bitmonero
+VOLUME /home/duckbucks/.duckbucks
 
 # Generate your wallet via accessing the container and run:
 # cd /wallet
-# monero-wallet-cli
+# duckbucks-wallet-cli
 VOLUME /wallet
 
-EXPOSE 18080
-EXPOSE 18081
+EXPOSE 48080
+EXPOSE 48081
 
-# switch to user monero
-USER monero
+# switch to user duckbucks
+USER duckbucks
 
-ENTRYPOINT ["monerod"]
-CMD ["--p2p-bind-ip=0.0.0.0", "--p2p-bind-port=18080", "--rpc-bind-ip=0.0.0.0", "--rpc-bind-port=18081", "--non-interactive", "--confirm-external-bind"]
-
+ENTRYPOINT ["duckbucksd"]
+CMD ["--p2p-bind-ip=0.0.0.0", "--p2p-bind-port=48080", "--rpc-bind-ip=0.0.0.0", "--rpc-bind-port=48081", "--non-interactive", "--confirm-external-bind"]
