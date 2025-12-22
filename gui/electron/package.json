@@ -1,0 +1,13 @@
+{
+  "name": "duckbucks-gui",
+  "version": "0.1.0",
+  "description": "Electron GUI for Duckbucks (wallet-rpc + daemon control)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . DuckbucksGUI --platform=linux --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0"
+  }
+}

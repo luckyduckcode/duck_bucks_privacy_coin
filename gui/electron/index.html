@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Duckbucks GUI (Electron)</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px }
+      label { display:block; margin-top:10px }
+      .section { border: 1px solid #ddd; padding: 12px; margin-bottom: 18px; border-radius:6px }
+      button { margin-top: 8px }
+    </style>
+  </head>
+  <body>
+    <h1>Duckbucks GUI</h1>
+
+    <div class="section">
+      <h3>Daemon (duckbucksd)</h3>
+      <label>Host: <input id="daemonHost" value="localhost" /></label>
+      <label>Port: <input id="daemonPort" value="48081" /></label>
+      <label>Miner address: <input id="minerAddr" placeholder="address to receive mining rewards" style="width:70%" /></label>
+      <label>Threads: <input id="threads" value="1" style="width:80px" /></label>
+      <button id="startMine">Start Mining</button>
+      <button id="stopMine">Stop Mining</button>
+      <div id="daemonStatus"></div>
+    </div>
+
+    <div class="section">
+      <h3>Wallet RPC</h3>
+      <label>Host: <input id="walletHost" value="localhost" /></label>
+      <label>Port: <input id="walletPort" value="48081" /></label>
+      <button id="getBalance">Get Balance</button>
+      <div id="walletStatus"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
