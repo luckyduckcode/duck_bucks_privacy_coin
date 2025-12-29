@@ -1,0 +1,31 @@
+name: GUI Tests
+
+on:
+  push:
+    paths:
+      - 'gui/electron/**'
+  pull_request:
+    paths:
+      - 'gui/electron/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: gui/electron
+        run: npm ci
+      - name: Run unit tests
+        working-directory: gui/electron
+        run: npm test
+      - name: Install Playwright browsers
+        working-directory: gui/electron
+        run: npx playwright install --with-deps
+      - name: Run e2e tests
+        working-directory: gui/electron
+        run: npm run test:e2e

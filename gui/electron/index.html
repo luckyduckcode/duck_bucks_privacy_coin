@@ -2,6 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' http: https: http://localhost http://127.0.0.1">
     <title>Duckbucks GUI (Electron)</title>
     <style>
       body { font-family: Arial, sans-serif; margin: 20px }
@@ -13,7 +14,24 @@
   <body>
     <h1>Duckbucks GUI</h1>
 
-    <div class="section">
+    <nav class="tabs" role="tablist" aria-label="Main">
+      <button class="tab" data-tab="daemon" id="tabBtnDaemon" role="tab" aria-selected="true">Daemon</button>
+      <button class="tab" data-tab="wallet-rpc" id="tabBtnWalletRpc" role="tab">Wallet RPC</button>
+      <button class="tab" data-tab="wallet" id="tabBtnWallet" role="tab">Wallet</button>
+      <button class="tab" data-tab="transactions" id="tabBtnTx" role="tab">Transactions</button>
+      <button class="tab" data-tab="settings" id="tabBtnSettings" role="tab">Settings</button>
+    </nav>
+
+    <style>
+      .tabs { display:flex; gap:8px; margin: 10px 0 18px 0; }
+      .tab { padding:8px 12px; border:1px solid #ddd; background:#fafafa; border-radius:6px; cursor:pointer }
+      .tab.active { border-bottom:3px solid #2b7cff; font-weight:600; }
+      .tab:focus { outline: 2px solid #6aa6ff; }
+      .tab-content { display:none; }
+      .tab-content.active { display:block; }
+    </style>
+
+    <div class="tab-content section" data-tab="daemon" id="tab-daemon">
       <h3>Daemon (duckbucksd)</h3>
       <label>Host: <input id="daemonHost" value="localhost" /></label>
       <label>Port: <input id="daemonPort" value="48081" /></label>
@@ -24,12 +42,43 @@
       <div id="daemonStatus"></div>
     </div>
 
-    <div class="section">
+    <div class="tab-content section" data-tab="wallet-rpc" id="tab-wallet-rpc">
       <h3>Wallet RPC</h3>
       <label>Host: <input id="walletHost" value="localhost" /></label>
       <label>Port: <input id="walletPort" value="48082" /></label>
       <button id="getBalance">Get Balance</button>
       <div id="walletStatus"></div>
+    </div>
+
+    <div class="tab-content section" data-tab="wallet" id="tab-wallet">
+      <h3>Wallet</h3>
+      <label>Wallet filename: <input id="walletFilename" placeholder="wallet" /></label>
+      <label>Password: <input id="walletPassword" type="password" placeholder="password" /></label>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="createWallet">Create Wallet</button>
+        <button id="openWallet">Open Wallet</button>
+      </div>
+
+      <hr />
+      <label>Restore from seed (mnemonic):</label>
+      <textarea id="restoreSeed" rows="3" style="width:100%" placeholder="seed words"></textarea>
+      <label>Restore height (optional): <input id="restoreHeight" placeholder="0" style="width:120px" /></label>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="restoreWallet">Restore Wallet</button>
+      </div>
+
+      <div id="walletOpStatus" style="margin-top:8px"></div>
+    </div>
+
+    <div class="tab-content section" data-tab="transactions" id="tab-transactions">
+      <h3>Transactions</h3>
+      <p>Transaction list and details will appear here.</p>
+      <div id="txList"></div>
+    </div>
+
+    <div class="tab-content section" data-tab="settings" id="tab-settings">
+      <h3>Settings</h3>
+      <p>Application settings and RPC endpoint presets.</p>
     </div>
 
     <script src="renderer.js"></script>

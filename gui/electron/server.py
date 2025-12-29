@@ -7,7 +7,7 @@ import sys
 import json
 import os
 
-PORT = 8088
+PORT = 8089
 STATIC_DIR = os.path.dirname(os.path.abspath(__file__))
 
 class ProxyHandler(http.server.SimpleHTTPRequestHandler):
@@ -17,6 +17,12 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
             self.proxy_post(target)
         elif self.path == '/wallet_rpc':
             target = 'http://127.0.0.1:48082/json_rpc'
+            self.proxy_post(target)
+        elif self.path == '/start_mining':
+            target = 'http://127.0.0.1:48081/start_mining'
+            self.proxy_post(target)
+        elif self.path == '/stop_mining':
+            target = 'http://127.0.0.1:48081/stop_mining'
             self.proxy_post(target)
         else:
             self.send_response(404)

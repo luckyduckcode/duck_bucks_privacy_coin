@@ -725,7 +725,22 @@ namespace cryptonote
       }
 
       std::vector<std::pair<std::pair<cryptonote::blobdata, crypto::hash>, std::vector<std::pair<crypto::hash, cryptonote::blobdata> > > > bs;
-      if(!m_core.find_blockchain_supplement(req.start_height, req.block_ids, bs, res.current_height, res.start_height, req.prune, !req.no_miner_tx, max_blocks, COMMAND_RPC_GET_BLOCKS_FAST_MAX_TX_COUNT))
+      std::list<crypto::hash> qblock_ids(req.block_ids.begin(), req.block_ids.end());
+      if (qblock_ids.empty())
+      {
+        try
+        {
+          qblock_ids.push_back(m_core.get_blockchain_storage().get_db().get_block_hash_from_height(0));
+        }
+        catch (...)
+        {
+          res.status = "Failed to determine genesis hash";
+          add_host_fail(ctx);
+          return true;
+        }
+      }
+      MDEBUG("on_get_blocks: start_height=" << req.start_height << " qblock_ids=" << qblock_ids.size() << " max_blocks=" << max_blocks << " db_height=" << m_core.get_blockchain_storage().get_db().height());
+      if(!m_core.find_blockchain_supplement(req.start_height, qblock_ids, bs, res.current_height, res.start_height, req.prune, !req.no_miner_tx, max_blocks, COMMAND_RPC_GET_BLOCKS_FAST_MAX_TX_COUNT))
       {
         res.status = "Failed";
         add_host_fail(ctx);
@@ -836,8 +851,9 @@ namespace cryptonote
       }
       catch (...)
       {
-        res.status = "Error retrieving block at height " + std::to_string(height);
-        return true;
+        MERROR("Failed to retrieve block at height " << height << ", skipping");
+        // Don't abort the whole response when a single block retrieval fails; skip it and continue.
+        continue;
       }
       std::vector<transaction> txs;
       std::vector<crypto::hash> missed_txs;
